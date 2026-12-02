@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b16">
+<title>Haseeb Games Developer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+<header class="topbar">
+<button class="btn ghost mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+<a class="brand" href="#" data-page="home">
+<svg class="logo" viewBox="0 0 100 100" aria-label="HGD logo"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M18 34Q20 20 35 20H65Q80 20 82 34L91 68Q94 84 80 84Q72 84 62 69H38Q28 84 20 84Q6 84 9 68Z" fill="none" stroke="url(#g)" stroke-width="7"/><path d="M27 43V60M18 51.5H36M64 45L76 57M76 45L64 57" stroke="url(#g)" stroke-width="6" stroke-linecap="round"/><path d="M44 34V66M44 34H58Q69 34 69 45Q69 56 58 56H44" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+<div><strong>HASEEB GAMES</strong><small>DEVELOPER STUDIO</small></div></a>
+<div class="search"><input id="globalSearch" type="search" placeholder="Search games, categories, projects..."></div>
+<div class="top-actions"><button class="btn desktop" id="themeBtn" title="Switch theme">☼ Theme</button><button class="btn primary desktop" data-page="upload">＋ Upload</button><button class="btn" id="themeMobile" aria-label="Theme">◐</button></div>
+</header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="nav-label">DISCOVER</div>
+<div class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Home</div>
+<div class="nav-item" data-page="games"><span class="nav-icon">▦</span>All Games</div>
+<div class="nav-item" data-page="new"><span class="nav-icon">✦</span>New Releases</div>
+<div class="nav-item" data-page="popular"><span class="nav-icon">↗</span>Popular Games</div>
+<div class="nav-item" data-page="categories"><span class="nav-icon">◈</span>Categories</div>
+<div class="nav-label">YOUR STUDIO</div>
+<div class="nav-item" data-page="projects"><span class="nav-icon">▣</span>My Projects</div>
+<div class="nav-item" data-page="collections"><span class="nav-icon">▤</span>Collections</div>
+<div class="nav-item" data-page="downloads"><span class="nav-icon">⇩</span>Downloads</div>
+<div class="nav-label">INFORMATION</div>
+<div class="nav-item" data-page="profile"><span class="nav-icon">◎</span>Developer Profile</div>
+<div class="nav-item" data-page="about"><span class="nav-icon">ⓘ</span>About Us</div>
+<div class="nav-item" data-page="contact"><span class="nav-icon">✉</span>Contact</div>
+<div class="nav-label">MANAGEMENT</div>
+<div class="nav-item" data-page="admin"><span class="nav-icon">▥</span>Admin Dashboard</div>
+<div class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Settings</div>
+</aside>
+<main class="main">
+<section class="page active" id="page-home">
+<div class="hero"><div class="hero-content"><div class="eyebrow">Independent games. Limitless imagination.</div><h1>PLAY BIG.<br><span style="background:linear-gradient(90deg,#c4b5fd,#67e8f9);background-clip:text;color:transparent">CREATE LEGENDS.</span></h1><p>Discover original games and digital experiences from Haseeb Games Developer. Explore, play, and be part of the next level.</p><div class="hero-buttons"><button class="btn primary" data-page="games">Explore games →</button><button class="btn" data-page="profile">Meet the developer</button></div></div><div class="hero-art">🎮</div></div>
+<div class="stats"><div class="stat"><small>Published games</small><strong id="statGames">0</strong></div><div class="stat"><small>Projects</small><strong id="statProjects">0</strong></div><div class="stat"><small>Categories</small><strong id="statCategories">15</strong></div><div class="stat"><small>Downloads tracked</small><strong id="statDownloads">0</strong></div></div>
+<div class="section-head"><div><h2>Featured games</h2><p>Hand-picked experiences from the studio</p></div><button class="btn ghost" data-page="games">View all →</button></div><div class="game-grid" id="featuredGrid"></div>
+<div class="section-head"><div><h2>Latest releases</h2><p>Fresh additions to the collection</p></div><button class="btn ghost" data-page="new">See new releases →</button></div><div class="game-grid" id="latestGrid"></div>
+</section>
+<section class="page" id="page-games"><h1 class="page-title">All Games</h1><p class="sub">Explore the complete game library.</p><div class="toolbar"><select id="categoryFilter"><option value="">All categories</option></select><select id="sortFilter"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Alphabetical</option><option value="downloads">Most downloaded</option></select></div><div class="game-grid" id="allGamesGrid"></div></section>
+<section class="page" id="page-new"><h1 class="page-title">New Releases</h1><p class="sub">The newest games added to the studio.</p><div class="game-grid" id="newGrid"></div></section>
+<section class="page" id="page-popular"><h1 class="page-title">Popular Games</h1><p class="sub">Games with the most download activity on this browser.</p><div class="game-grid" id="popularGrid"></div></section>
+<section class="page" id="page-categories"><h1 class="page-title">Categories</h1><p class="sub">Browse games by genre and experience.</p><div class="game-grid" id="categoryGrid"></div></section>
+<section class="page" id="page-projects"><h1 class="page-title">My Projects</h1><p class="sub">Games, websites, software and experiments made by the studio.</p><div class="game-grid" id="projectsGrid"></div><button class="btn primary" data-page="upload" style="margin-top:20px">＋ Add a project</button></section>
+<section class="page" id="page-collections"><h1 class="page-title">Game Collections</h1><p class="sub">Your locally saved favorite games.</p><div class="game-grid" id="favoritesGrid"></div></section>
+<section class="page" id="page-downloads"><h1 class="page-title">Downloads</h1><p class="sub">Your download activity on this device.</p><div class="panel table-wrap"><table class="data-table"><thead><tr><th>Game</th><th>Date</th><th>Action</th></tr></thead><tbody id="downloadsTable"></tbody></table></div></section>
+<section class="page" id="page-upload"><h1 class="page-title">Upload New Game / Project</h1><p class="sub">Add your game to the local library. Files are stored in this browser on this device.</p><div class="panel"><form id="uploadForm"><div class="form-grid">
+<div class="field"><label>Game / project name *</label><input id="gameName" required maxlength="80" placeholder="e.g. Neon Snooker 3D"></div>
+<div class="field"><label>Category *</label><select id="gameCategory" required></select></div>
+<div class="field"><label>Project type</label><select id="gameType"><option>Browser Game</option><option>Windows Game</option><option>Android APK</option><option>Unity Build</option><option>Unreal Build</option><option>Software</option><option>Website</option><option>HTML / JavaScript</option><option>Other</option></select></div>
+<div class="field"><label>Version</label><input id="gameVersion" value="1.0.0" maxlength="20"></div>
+<div class="field full"><label>Short description *</label><input id="gameShort" required maxlength="160" placeholder="A quick introduction to your game"></div>
+<div class="field full"><label>Full description</label><textarea id="gameDescription" placeholder="Tell players what makes this project special..."></textarea></div>
+<div class="field"><label>Game / project file</label><input id="gameFile" type="file"><span class="hint">HTML, ZIP, EXE, APK, JS and other files. Browser storage has limited capacity.</span></div>
+<div class="field"><label>Cover image</label><input id="gameImage" type="file" accept="image/*"><span class="hint">PNG, JPG or WebP image.</span></div>
+<div class="field"><label>Release date</label><input id="gameDate" type="date"></div>
+<div class="field"><label>Publish status</label><select id="gameStatus"><option value="published">Publish now</option><option value="draft">Save as draft</option></select></div>
+<div class="field full"><div class="upload-box"><strong>Upload files</strong><p class="hint">Choose a game file and optional cover image above. The progress indicator tracks local saving.</p><div class="progress"><i id="uploadProgress"></i></div></div></div>
+<div class="field full"><button class="btn primary" type="submit">Save game / project</button></div>
+</div></form></div><div class="notice"><strong>Storage & security note:</strong> This standalone HTML app uses IndexedDB in your browser. It is not a cloud service, multi-user database, secure admin login, or public hosting system. Do not upload sensitive files. For a public marketplace, connect a real backend, authentication and object storage.</div></section>
+<section class="page" id="page-admin"><h1 class="page-title">Studio Dashboard</h1><p class="sub">Manage the library stored in this browser.</p><div class="stats"><div class="stat"><small>Total entries</small><strong id="adminTotal">0</strong></div><div class="stat"><small>Published</small><strong id="adminPublished">0</strong></div><div class="stat"><small>Drafts</small><strong id="adminDrafts">0</strong></div><div class="stat"><small>Downloads</small><strong id="adminDownloads">0</strong></div></div><div class="section-head"><div><h2>Manage games and projects</h2><p>Edit, publish or remove your entries</p></div><button class="btn primary" data-page="upload">＋ New upload</button></div><div class="panel table-wrap"><table class="data-table"><thead><tr><th>Name</th><th>Category</th><th>Status</th><th>Downloads</th><th>Actions</th></tr></thead><tbody id="adminTable"></tbody></table></div><div class="notice">This dashboard has no server-side administrator protection. Anyone with access to this browser profile can use it. Add real authentication before deploying publicly.</div></section>
+<section class="page" id="page-profile"><h1 class="page-title">Developer Profile</h1><div class="profile"><div class="avatar">H</div><div><h2>Muhammad Haseeb Waqar</h2><p>Professional Gaming & Software Developer</p><span class="tag">Haseeb Games Developer</span></div></div><div class="panel" style="margin-top:20px"><h2>About the developer</h2><p class="muted">I am Haseeb, building games, websites and software experiences. This studio is a home for experiments, original projects and interactive entertainment.</p><h3>Studio focus</h3><p class="muted">Game development · Web development · JavaScript · HTML & CSS · Software projects · Interactive experiences</p><h3>Contact</h3><p class="muted">Email: hj034548@gmail.com<br>Phone: 03286406216</p></div></section>
+<section class="page" id="page-about"><h1 class="page-title">About Haseeb Games Developer</h1><div class="panel"><h2>Independent creativity. Premium experiences.</h2><p class="muted">Haseeb Games Developer is an independent game and software studio focused on creating, organizing and sharing digital experiences. Discover projects, explore new releases and follow the studio's journey.</p><p class="muted">Our goal is to make every project feel thoughtful, accessible and enjoyable.</p></div></section>
+<section class="page" id="page-contact"><h1 class="page-title">Contact the Studio</h1><p class="sub">Send a message or reach out directly.</p><div class="panel"><form id="contactForm" class="form-grid"><div class="field"><label>Your name</label><input id="contactName" required></div><div class="field"><label>Your email</label><input id="contactEmail" type="email" required></div><div class="field full"><label>Message</label><textarea id="contactMessage" required></textarea></div><div class="field full"><button class="btn primary">Save message on this device</button></div></form><p class="muted">Email: hj034548@gmail.com · Phone: 03286406216</p><div class="notice">Messages are saved locally in this browser only. To send emails, configure a backend contact endpoint or email service.</div></div></section>
+<section class="page" id="page-settings"><h1 class="page-title">Settings</h1><p class="sub">Customize this browser experience.</p><div class="panel"><h3>Appearance</h3><p class="muted">Choose a theme for the studio interface.</p><button class="btn" id="settingsTheme">Toggle dark / light mode</button><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>Data management</h3><p class="muted">Export your metadata or clear this browser's local game library.</p><button class="btn" id="exportBtn">Export library metadata</button> <button class="btn danger" id="clearBtn">Clear local library</button><p class="hint">Export does not include uploaded file contents. Download original files separately before clearing browser data.</p></div></section>
+</main></div>
+<footer class="footer"><span>© <span id="year"></span> Haseeb Games Developer. Original studio identity.</span><span>Built for creators · Play • Create • Share</span></footer>
+</div>
+<div class="toast" id="toast"></div><div class="modal" id="modal"><div class="modal-card"><div class="modal-head"><h2 id="modalTitle">Game details</h2><button class="close" id="modalClose">✕</button></div><div id="modalBody"></div></div></div>
+<script src="script.js" defer></script>
+</body>
+</html>
